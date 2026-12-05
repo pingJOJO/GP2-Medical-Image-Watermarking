@@ -1,0 +1,4 @@
+# Python bytecode caches only (all project files, datasets, PDFs, and webapp kept intact)
+__pycache__/
+*.py[cod]
+*$py.class

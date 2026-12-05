@@ -1,0 +1,512 @@
+[
+  {
+    "film_number": 1,
+    "filename": "Patient_Film_01_Mohammad_Sabzekar.png",
+    "dimensions": "1845x1512",
+    "file_size_kb": 609.3,
+    "patient_demographics": {
+      "patient_id": "PT_1400008029",
+      "patient_name": "Mohammad Mahdi Sabzekar",
+      "sex": "F",
+      "age": "28 Y",
+      "study_date": "2024/04/31",
+      "study_time": "08:05:33"
+    },
+    "technical_parameters": {
+      "kvp": "115",
+      "ma": "400",
+      "exposure_time_ms": "25",
+      "exposure_index": "2042",
+      "scale_calibration": "99.5 mm",
+      "zoom_factor": "50.7 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "RAHIMI BIRJAND HOSPITAL - RADIOLOGY DEPT",
+      "ordering_physician": "Dr. A. Rahimi, MD",
+      "operator_id": "Tech. User01",
+      "modality": "Chest Radiograph (PA View)",
+      "clinical_diagnosis": "Normal posteroanterior chest radiograph for pre-employment screening"
+    }
+  },
+  {
+    "film_number": 2,
+    "filename": "Patient_Film_02_Sarah_AlKhatib.png",
+    "dimensions": "1852x1548",
+    "file_size_kb": 787.8,
+    "patient_demographics": {
+      "patient_id": "PT_1400009142",
+      "patient_name": "Sarah Ahmad Al-Khatib",
+      "sex": "F",
+      "age": "34 Y",
+      "study_date": "2024/05/12",
+      "study_time": "09:20:15"
+    },
+    "technical_parameters": {
+      "kvp": "120",
+      "ma": "320",
+      "exposure_time_ms": "20",
+      "exposure_index": "1890",
+      "scale_calibration": "100.0 mm",
+      "zoom_factor": "52.0 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "KING ABDULLAH UNIVERSITY HOSPITAL (KAUH)",
+      "ordering_physician": "Dr. M. Al-Zoubi, MD",
+      "operator_id": "Tech. Rad04",
+      "modality": "Chest Radiograph (PA View)",
+      "clinical_diagnosis": "Bilateral lung fields clear, normal cardiothoracic ratio"
+    }
+  },
+  {
+    "film_number": 3,
+    "filename": "Patient_Film_03_Omar_AlNuaimi.png",
+    "dimensions": "1892x1714",
+    "file_size_kb": 1083.5,
+    "patient_demographics": {
+      "patient_id": "PT_1400010583",
+      "patient_name": "Omar Khaled Al-Nuaimi",
+      "sex": "M",
+      "age": "45 Y",
+      "study_date": "2024/05/18",
+      "study_time": "11:45:02"
+    },
+    "technical_parameters": {
+      "kvp": "125",
+      "ma": "400",
+      "exposure_time_ms": "28",
+      "exposure_index": "2115",
+      "scale_calibration": "100.0 mm",
+      "zoom_factor": "48.5 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "JORDAN UNIVERSITY HOSPITAL (JUH) - PACS",
+      "ordering_physician": "Dr. S. Khasawneh, MD",
+      "operator_id": "Tech. Rad02",
+      "modality": "Chest Radiograph (PA View)",
+      "clinical_diagnosis": "Mild lower lobe infiltrates, suspected viral pneumonia"
+    }
+  },
+  {
+    "film_number": 4,
+    "filename": "Patient_Film_04_Fatima_Mansoor.png",
+    "dimensions": "1972x2040",
+    "file_size_kb": 1168.8,
+    "patient_demographics": {
+      "patient_id": "PT_1400011294",
+      "patient_name": "Fatima Hassan Mansoor",
+      "sex": "F",
+      "age": "52 Y",
+      "study_date": "2024/06/02",
+      "study_time": "14:12:40"
+    },
+    "technical_parameters": {
+      "kvp": "118",
+      "ma": "360",
+      "exposure_time_ms": "22",
+      "exposure_index": "1940",
+      "scale_calibration": "95.0 mm",
+      "zoom_factor": "51.2 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "ROYAL MEDICAL SERVICES - AMMAN",
+      "ordering_physician": "Dr. H. Qatawneh, MD",
+      "operator_id": "Tech. Admin",
+      "modality": "Chest Radiograph (PA View)",
+      "clinical_diagnosis": "Cardiomegaly with prominent pulmonary vascular markings"
+    }
+  },
+  {
+    "film_number": 5,
+    "filename": "Patient_Film_05_Tariq_AlMajali.png",
+    "dimensions": "1908x1950",
+    "file_size_kb": 1158.9,
+    "patient_demographics": {
+      "patient_id": "PT_1400012716",
+      "patient_name": "Tariq Ziad Al-Majali",
+      "sex": "M",
+      "age": "23 Y",
+      "study_date": "2024/06/15",
+      "study_time": "10:33:18"
+    },
+    "technical_parameters": {
+      "kvp": "110",
+      "ma": "400",
+      "exposure_time_ms": "18",
+      "exposure_index": "2010",
+      "scale_calibration": "100.0 mm",
+      "zoom_factor": "50.0 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "AL-ISRA HOSPITAL - RADIOLOGY CENTER",
+      "ordering_physician": "Dr. K. Tarawneh, MD",
+      "operator_id": "Tech. User05",
+      "modality": "Chest Radiograph (PA View)",
+      "clinical_diagnosis": "Follow-up radiograph post-trauma, no visible rib fractures"
+    }
+  },
+  {
+    "film_number": 6,
+    "filename": "Patient_Film_06_Layla_AlOmari_2K.png",
+    "dimensions": "2248x2288",
+    "file_size_kb": 1395.3,
+    "patient_demographics": {
+      "patient_id": "PT_1400013890",
+      "patient_name": "Layla Yousef Al-Omari",
+      "sex": "F",
+      "age": "29 Y",
+      "study_date": "2024/06/22",
+      "study_time": "16:05:44"
+    },
+    "technical_parameters": {
+      "kvp": "120",
+      "ma": "500",
+      "exposure_time_ms": "32",
+      "exposure_index": "2240",
+      "scale_calibration": "120.0 mm",
+      "zoom_factor": "45.0 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "SPECIALIZED MEDICAL CENTER - AMMAN",
+      "ordering_physician": "Dr. N. Dilmen, MD",
+      "operator_id": "Tech. User02",
+      "modality": "2K Ultra-HD Radiograph",
+      "clinical_diagnosis": "High-resolution musculoskeletal and thoracic radiograph"
+    }
+  },
+  {
+    "film_number": 7,
+    "filename": "Patient_Film_07_Ibrahim_AlHarbi_2K.png",
+    "dimensions": "2248x2288",
+    "file_size_kb": 1389.4,
+    "patient_demographics": {
+      "patient_id": "PT_1400014521",
+      "patient_name": "Ibrahim Saleh Al-Harbi",
+      "sex": "M",
+      "age": "61 Y",
+      "study_date": "2024/07/04",
+      "study_time": "08:40:11"
+    },
+    "technical_parameters": {
+      "kvp": "125",
+      "ma": "450",
+      "exposure_time_ms": "30",
+      "exposure_index": "2180",
+      "scale_calibration": "110.0 mm",
+      "zoom_factor": "46.2 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "PRINCE HAMZAH HOSPITAL - PACS",
+      "ordering_physician": "Dr. A. Obeidat, MD",
+      "operator_id": "Tech. User03",
+      "modality": "2K Ultra-HD Radiograph",
+      "clinical_diagnosis": "Comprehensive diagnostic radiograph showing spine and thoracic cage"
+    }
+  },
+  {
+    "film_number": 8,
+    "filename": "Patient_Film_08_Nour_Bahaa_BrainMRI.png",
+    "dimensions": "1280x1320",
+    "file_size_kb": 278.7,
+    "patient_demographics": {
+      "patient_id": "PT_1400015934",
+      "patient_name": "Nour Eldin Bahaa",
+      "sex": "M",
+      "age": "41 Y",
+      "study_date": "2024/07/19",
+      "study_time": "13:15:29"
+    },
+    "technical_parameters": {
+      "kvp": "N/A (1.5T)",
+      "ma": "TR: 4000",
+      "exposure_time_ms": "TE: 105",
+      "exposure_index": "SNR: 42.1",
+      "scale_calibration": "50.0 mm",
+      "zoom_factor": "100.0 %",
+      "orientation_marker": "L"
+    },
+    "administrative": {
+      "hospital_name": "NEURO-RADIOLOGY IMAGING CENTER",
+      "ordering_physician": "Dr. R. Al-Abbadi, MD",
+      "operator_id": "Tech. MRI01",
+      "modality": "Brain MRI (Axial T2)",
+      "clinical_diagnosis": "Axial T2 weighted brain MRI scan, ventricles and sulci normal"
+    }
+  },
+  {
+    "film_number": 9,
+    "filename": "Patient_Film_09_Reem_AlMasri_ChestCT.png",
+    "dimensions": "2099x1704",
+    "file_size_kb": 1482.9,
+    "patient_demographics": {
+      "patient_id": "PT_1400016482",
+      "patient_name": "Reem Adel Al-Masri",
+      "sex": "F",
+      "age": "37 Y",
+      "study_date": "2024/08/01",
+      "study_time": "15:50:08"
+    },
+    "technical_parameters": {
+      "kvp": "120",
+      "ma": "250",
+      "exposure_time_ms": "0.5s",
+      "exposure_index": "CTDI: 8.2",
+      "scale_calibration": "80.0 mm",
+      "zoom_factor": "65.0 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "KING HUSSEIN CANCER CENTER (KHCC)",
+      "ordering_physician": "Dr. E. Barhoum, MD",
+      "operator_id": "Tech. CT02",
+      "modality": "Axial Chest CT Scan (High-Res)",
+      "clinical_diagnosis": "High-resolution lung window axial CT slice, parenchymal evaluation"
+    }
+  },
+  {
+    "film_number": 10,
+    "filename": "Patient_Film_10_Zaid_AlHusseini_ChestCT.png",
+    "dimensions": "2224x1763",
+    "file_size_kb": 926.9,
+    "patient_demographics": {
+      "patient_id": "PT_1400017355",
+      "patient_name": "Zaid Mahmoud Al-Husseini",
+      "sex": "M",
+      "age": "58 Y",
+      "study_date": "2024/08/14",
+      "study_time": "17:22:36"
+    },
+    "technical_parameters": {
+      "kvp": "130",
+      "ma": "300",
+      "exposure_time_ms": "0.75s",
+      "exposure_index": "CTDI: 9.5",
+      "scale_calibration": "80.0 mm",
+      "zoom_factor": "60.0 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "AMMAN SURGICAL HOSPITAL - RADIOLOGY",
+      "ordering_physician": "Dr. F. Al-Sayed, MD",
+      "operator_id": "Tech. CT01",
+      "modality": "Axial Chest CT Scan (Helical)",
+      "clinical_diagnosis": "Helical axial thoracic CT scan, mediastinal and vascular anatomy"
+    }
+  },
+  {
+    "film_number": 11,
+    "filename": "Patient_Film_11_Khaled_AlRawashdeh_RightShoulder.png",
+    "dimensions": "630x502",
+    "file_size_kb": 276.2,
+    "patient_demographics": {
+      "patient_id": "PT_1400018102",
+      "patient_name": "Khaled Naser Al-Rawashdeh",
+      "sex": "M",
+      "age": "32 Y",
+      "study_date": "2026/01/10",
+      "study_time": "09:15:20"
+    },
+    "technical_parameters": {
+      "kvp": "72",
+      "ma": "200",
+      "exposure_time_ms": "16",
+      "exposure_index": "1820",
+      "scale_calibration": "85.0 mm",
+      "zoom_factor": "60.0 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "PRINCE HAMZAH HOSPITAL - ORTHOPEDIC RADIOLOGY",
+      "ordering_physician": "Dr. S. Khasawneh, MD",
+      "operator_id": "Tech. Rad06",
+      "modality": "Right Shoulder X-Ray (AP View)",
+      "clinical_diagnosis": "Intact glenohumeral joint and clavicle alignment, no acute dislocation"
+    }
+  },
+  {
+    "film_number": 12,
+    "filename": "Patient_Film_12_Huda_AlMomani_ChestPA.png",
+    "dimensions": "592x740",
+    "file_size_kb": 479.5,
+    "patient_demographics": {
+      "patient_id": "PT_1400018245",
+      "patient_name": "Huda Sami Al-Momani",
+      "sex": "F",
+      "age": "49 Y",
+      "study_date": "2026/01/14",
+      "study_time": "10:40:12"
+    },
+    "technical_parameters": {
+      "kvp": "118",
+      "ma": "350",
+      "exposure_time_ms": "22",
+      "exposure_index": "1960",
+      "scale_calibration": "100.0 mm",
+      "zoom_factor": "52.5 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "THE HASHEMITE UNIVERSITY MEDICAL CENTER",
+      "ordering_physician": "Dr. M. Al-Zoubi, MD",
+      "operator_id": "Tech. Rad03",
+      "modality": "Chest Radiograph (PA View)",
+      "clinical_diagnosis": "Clear bilateral lung fields, prominent aortic arch, normal cardiac silhouette"
+    }
+  },
+  {
+    "film_number": 13,
+    "filename": "Patient_Film_13_Yazan_AlBitar_HandFracture.png",
+    "dimensions": "632x1024",
+    "file_size_kb": 540.1,
+    "patient_demographics": {
+      "patient_id": "PT_1400018390",
+      "patient_name": "Yazan Tariq Al-Bitar",
+      "sex": "M",
+      "age": "21 Y",
+      "study_date": "2026/01/19",
+      "study_time": "13:05:48"
+    },
+    "technical_parameters": {
+      "kvp": "55",
+      "ma": "100",
+      "exposure_time_ms": "10",
+      "exposure_index": "1640",
+      "scale_calibration": "50.0 mm",
+      "zoom_factor": "85.0 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "ZARQA GOVERNMENTAL HOSPITAL - EMERGENCY X-RAY",
+      "ordering_physician": "Dr. A. Obeidat, MD",
+      "operator_id": "Tech. ER02",
+      "modality": "Right Hand X-Ray (5th Metacarpal Fracture)",
+      "clinical_diagnosis": "Displaced fracture of the 5th metacarpal neck (Boxer fracture) marked on film"
+    }
+  },
+  {
+    "film_number": 14,
+    "filename": "Patient_Film_14_Rami_AlHaddad_RightElbow.png",
+    "dimensions": "686x447",
+    "file_size_kb": 308.4,
+    "patient_demographics": {
+      "patient_id": "PT_1400018511",
+      "patient_name": "Rami Fadi Al-Haddad",
+      "sex": "M",
+      "age": "27 Y",
+      "study_date": "2026/01/23",
+      "study_time": "11:22:09"
+    },
+    "technical_parameters": {
+      "kvp": "62",
+      "ma": "125",
+      "exposure_time_ms": "12",
+      "exposure_index": "1710",
+      "scale_calibration": "60.0 mm",
+      "zoom_factor": "78.0 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "AL-BASHEER HOSPITAL - RADIOLOGY DEPT",
+      "ordering_physician": "Dr. H. Qatawneh, MD",
+      "operator_id": "Tech. Ortho01",
+      "modality": "Right Elbow Joint X-Ray (AP & Lateral)",
+      "clinical_diagnosis": "Normal radiocapitellar and ulnohumeral articulation, no joint effusion"
+    }
+  },
+  {
+    "film_number": 15,
+    "filename": "Patient_Film_15_Lina_AlShorman_ChestPA_Digital.png",
+    "dimensions": "611x612",
+    "file_size_kb": 475.1,
+    "patient_demographics": {
+      "patient_id": "PT_1400018674",
+      "patient_name": "Lina Waleed Al-Shorman",
+      "sex": "F",
+      "age": "26 Y",
+      "study_date": "2026/01/27",
+      "study_time": "15:18:33"
+    },
+    "technical_parameters": {
+      "kvp": "115",
+      "ma": "380",
+      "exposure_time_ms": "20",
+      "exposure_index": "2005",
+      "scale_calibration": "100.0 mm",
+      "zoom_factor": "50.0 %",
+      "orientation_marker": "L"
+    },
+    "administrative": {
+      "hospital_name": "THE HASHEMITE UNIVERSITY MEDICAL CENTER",
+      "ordering_physician": "Dr. S. Khasawneh, MD",
+      "operator_id": "Tech. Rad01",
+      "modality": "Digital Chest Radiograph (PA View)",
+      "clinical_diagnosis": "Normal PA thoracic radiograph, crisp costophrenic angles and lung markings"
+    }
+  },
+  {
+    "film_number": 16,
+    "filename": "Patient_Film_16_Ahmad_AlQudah_LeftHand.png",
+    "dimensions": "382x523",
+    "file_size_kb": 212.7,
+    "patient_demographics": {
+      "patient_id": "PT_1400018819",
+      "patient_name": "Ahmad Bassam Al-Qudah",
+      "sex": "M",
+      "age": "35 Y",
+      "study_date": "2026/02/02",
+      "study_time": "08:50:17"
+    },
+    "technical_parameters": {
+      "kvp": "54",
+      "ma": "100",
+      "exposure_time_ms": "10",
+      "exposure_index": "1625",
+      "scale_calibration": "50.0 mm",
+      "zoom_factor": "88.0 %",
+      "orientation_marker": "L"
+    },
+    "administrative": {
+      "hospital_name": "KING ABDULLAH UNIVERSITY HOSPITAL (KAUH)",
+      "ordering_physician": "Dr. K. Tarawneh, MD",
+      "operator_id": "Tech. Rad07",
+      "modality": "Left Hand X-Ray (PA View)",
+      "clinical_diagnosis": "Normal osseous structures and joint spaces of the left hand and wrist"
+    }
+  },
+  {
+    "film_number": 17,
+    "filename": "Patient_Film_17_Maha_AlSmadi_CervicalSpine.png",
+    "dimensions": "599x360",
+    "file_size_kb": 235.4,
+    "patient_demographics": {
+      "patient_id": "PT_1400018960",
+      "patient_name": "Maha Jamil Al-Smadi",
+      "sex": "F",
+      "age": "44 Y",
+      "study_date": "2026/02/05",
+      "study_time": "12:30:44"
+    },
+    "technical_parameters": {
+      "kvp": "78",
+      "ma": "250",
+      "exposure_time_ms": "18",
+      "exposure_index": "1880",
+      "scale_calibration": "75.0 mm",
+      "zoom_factor": "70.0 %",
+      "orientation_marker": "R"
+    },
+    "administrative": {
+      "hospital_name": "ROYAL MEDICAL SERVICES - AMMAN",
+      "ordering_physician": "Dr. R. Al-Abbadi, MD",
+      "operator_id": "Tech. Spine01",
+      "modality": "Cervical Spine X-Ray (AP & Lateral)",
+      "clinical_diagnosis": "Preserved cervical lordosis and vertebral body heights C1-C7"
+    }
+  }
+]

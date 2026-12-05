@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GP2 — منصة حماية الصور الطبية بالعلامات المائية ثلاثية الطبقات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ════════════════════ TOP HEADER ════════════════════ -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">HU</div>
+    <div>
+      <h1>منصة العلامات المائية الآمنة للصور الطبية (GP2 PACS Testbench)</h1>
+      <div class="sub">الجامعة الهاشمية — كلية الهندسة — قسم هندسة الحاسوب | إشراف: د. سامر خصاونة</div>
+    </div>
+  </div>
+  <div class="status-pills">
+    <div class="pill"><span class="dot"></span> حالة المحرك: <strong>ONLINE</strong></div>
+    <div class="pill">الصورة النشطة: <strong id="hdr-filename">لم يتم الاختيار</strong></div>
+    <div class="pill">سجل الطبقة 1: <strong id="hdr-registry-count">0</strong></div>
+  </div>
+</header>
+
+<!-- ════════════════════ STEP NAVIGATION ════════════════════ -->
+<nav class="nav-bar">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-upload" onclick="switchTab('tab-upload')">
+      <span class="step-num">1</span> رفع صورة / عيّنات المرضى
+    </button>
+    <button class="tab-btn" data-tab="tab-segment" onclick="switchTab('tab-segment')">
+      <span class="step-num">2</span> عزل ROI / RONI
+    </button>
+    <button class="tab-btn" data-tab="tab-embed" onclick="switchTab('tab-embed')">
+      <span class="step-num">3</span> التضمين ثلاثي الطبقات
+    </button>
+    <button class="tab-btn" data-tab="tab-attack" onclick="switchTab('tab-attack')">
+      <span class="step-num">4</span> مختبر الهجمات والفرشاة
+    </button>
+    <button class="tab-btn" data-tab="tab-verify" onclick="switchTab('tab-verify')">
+      <span class="step-num">5</span> الفحص والاسترجاع الذاتي
+    </button>
+    <button class="tab-btn" data-tab="tab-bench" onclick="switchTab('tab-bench')">
+      <span class="step-num">6</span> الاختبار الشامل والتقرير PDF
+    </button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ════════════════════ TAB 1: UPLOAD & SAMPLES ════════════════════ -->
+  <section id="tab-upload" class="tab-panel active">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">رفع صورة طبية من جهازك (X-Ray / MRI / CT)</div>
+        <div class="btn-row" style="align-items:center;">
+          <label style="font-size:12px; color:var(--text-muted);">دقة المعالجة:</label>
+          <select id="upload-max-side" class="form-control" style="width:auto; padding:5px 10px;">
+            <option value="512">512px (سريعة جداً)</option>
+            <option value="768" selected>768px (متوازنة — موصى بها)</option>
+            <option value="1024">1024px (دقة عالية HD)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <div class="dropzone-icon">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <h3>اسحب وأفلت أي صورة أشعة أو رنين مغناطيسي هنا، أو انقر للاختيار</h3>
+        <p>يدعم صيغ PNG, JPG, JPEG, BMP, TIFF — سيتم تحويلها تلقائياً لتدرج رمادي سريري وعزل منطقة التشخيص (ROI)</p>
+        <input type="file" id="file-input" accept="image/*" style="display:none;">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">أو اختر إحدى صور المرضى الجاهزة في المعرض الطبي (مع السجل الطبي EHR)</div>
+        <span class="badge badge-cyan" id="samples-count-badge">أفلام طبية سريرية جاهزة للتجربة</span>
+      </div>
+      <div id="samples-grid" class="samples-grid">
+        <div class="empty-state" style="grid-column:1/-1;">جاري تحميل معرض أفلام المرضى...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ TAB 2: ROI / RONI SEGMENTER ════════════════════ -->
+  <section id="tab-segment" class="tab-panel">
+    <div id="seg-empty" class="empty-state">
+      يرجى أولاً رفع صورة طبية أو اختيار فيلم مريض من التبويب (1).
+    </div>
+
+    <div id="seg-workspace" style="display:none;">
+      <div class="grid-sidebar">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">ضبط عزل الـ ROI / RONI</div>
+            <span class="badge badge-cyan" id="seg-mode-badge">Block-Mask 4×4</span>
+          </div>
+
+          <div class="form-group">
+            <div class="slider-row">
+              <span>إزاحة عتبة Otsu التكيفية</span>
+              <span class="slider-val" id="val-thresh">0</span>
+            </div>
+            <input type="range" id="sl-thresh" min="-60" max="60" value="0" step="2">
+          </div>
+
+          <div class="form-group">
+            <div class="slider-row">
+              <span>توسيع / تقليص محيط كتل الـ ROI (%)</span>
+              <span class="slider-val" id="val-margin">0%</span>
+            </div>
+            <input type="range" id="sl-margin" min="-15" max="15" value="0" step="3">
+          </div>
+
+          <div class="form-group">
+            <div class="slider-row">
+              <span>فلترة النصوص والرموز (أصغر منطقة متصلة %)</span>
+              <span class="slider-val" id="val-mincomp">2.0%</span>
+            </div>
+            <input type="range" id="sl-mincomp" min="0" max="8" value="2" step="0.5">
+          </div>
+
+          <div class="btn-row" style="margin:10px 0;">
+            <button class="btn btn-primary btn-block" onclick="applySegmentation()">تحديث قناع الكتل التلقائي (4×4)</button>
+            <button class="btn btn-outline btn-block" onclick="resetSegmentation()">إعادة ضبط Otsu الافتراضي</button>
+          </div>
+
+          <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:9px; font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">
+            <strong>عزل عضوي ذكي (صفر قص للعظم):</strong> يحوّل قناع Otsu إلى كتل 4×4 حول العظام فقط ويستبعد الحروف مثل (R / RT.ELBOW) ويعيد الفراغ الأسود الوسطي للـ RONI. كما يمكنك السحب بالماوس لرسم مستطيل يدوي عند الحاجة.
+          </div>
+
+          <div class="grid-2" style="gap:8px;">
+            <div class="kpi-card"><div class="kpi-val" id="seg-roi-pct">—</div><div class="kpi-lbl">نسبة ROI (الطبقة 2)</div></div>
+            <div class="kpi-card"><div class="kpi-val amber" id="seg-roni-pct">—</div><div class="kpi-lbl">نسبة RONI (الطبقة 3)</div></div>
+            <div class="kpi-card"><div class="kpi-val green" id="seg-blocks">—</div><div class="kpi-lbl">عدد كتل 4×4 بالـ ROI</div></div>
+            <div class="kpi-card"><div class="kpi-val purple" id="seg-otsu">—</div><div class="kpi-lbl">عتبة Otsu / نصوص مُستبعدة</div></div>
+          </div>
+
+          <!-- Live RONI Capacity Check Card -->
+          <div id="seg-capacity-box" style="margin-top:10px; background:var(--bg-card); border:1px solid var(--border-hi); border-radius:9px; padding:10px 12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span style="font-size:12px; font-weight:800; color:#f8fafc;">مؤشر سعة الـ RONI (الطبقة 3)</span>
+              <span id="seg-cap-badge" class="badge badge-green">1-bit LSB</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-muted); margin-bottom:5px;">
+              <span>المطلوب: <strong id="seg-cap-req" style="color:#fff; font-family:var(--mono);">—</strong></span>
+              <span>المتاح (1-bit): <strong id="seg-cap-avail" style="color:var(--cyan); font-family:var(--mono);">—</strong></span>
+            </div>
+            <div class="bar-track" style="height:8px; margin-bottom:6px;">
+              <div id="seg-cap-bar" class="bar-fill" style="width:0%;"></div>
+            </div>
+            <div id="seg-cap-msg" style="font-size:11px; color:#6ee7b7; font-weight:700;">—</div>
+          </div>
+
+          <button class="btn btn-emerald btn-block" style="margin-top:14px;" onclick="switchTab('tab-embed')">
+            المتابعة إلى التضمين ثلاثي الطبقات
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">معاينة منطقة التشخيص (سماوي = ROI) والخلفية (عنبري = RONI)</div>
+            <span class="badge badge-green" id="seg-box-label">Box: —</span>
+          </div>
+          <div class="grid-2">
+            <div class="viewer-box">
+              <img id="seg-orig-img" alt="Original">
+              <div class="viewer-label"><span>الصورة الطبية الخام (Original)</span><span id="seg-dims" class="mono-cell"></span></div>
+            </div>
+            <div class="viewer-box">
+              <div class="canvas-stage" id="roi-draw-stage" title="اسحب بالماوس لتحديد ROI يدوياً">
+                <canvas id="roi-draw-canvas"></canvas>
+              </div>
+              <div class="viewer-label"><span>قناع ROI / RONI التفاعلي (اسحب لتعديل المربع)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ TAB 3: 3-LAYER EMBEDDING ════════════════════ -->
+  <section id="tab-embed" class="tab-panel">
+    <div id="emb-empty" class="empty-state">
+      يرجى أولاً رفع صورة طبية أو اختيار فيلم مريض من التبويب (1).
+    </div>
+
+    <div id="emb-workspace" style="display:none;">
+      <div class="grid-sidebar">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">السجل الطبي للمريض (EHR) ومفاتيح التشفير</div>
+            <span class="badge badge-purple">HMAC-SHA256</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>اسم المريض (Patient Name)</label>
+              <input id="ehr-name" class="form-control" type="text">
+            </div>
+            <div class="form-group">
+              <label>الرقم الطبي (Patient ID)</label>
+              <input id="ehr-id" class="form-control mono" type="text">
+            </div>
+            <div class="form-group">
+              <label>الجنس (Sex)</label>
+              <input id="ehr-sex" class="form-control" type="text">
+            </div>
+            <div class="form-group">
+              <label>العمر (Age)</label>
+              <input id="ehr-age" class="form-control" type="text">
+            </div>
+            <div class="form-group">
+              <label>تاريخ الفحص (Study Date)</label>
+              <input id="ehr-date" class="form-control mono" type="text">
+            </div>
+            <div class="form-group">
+              <label>وقت الفحص (Study Time)</label>
+              <input id="ehr-time" class="form-control mono" type="text">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>المستشفى / المركز الطبي (Hospital)</label>
+            <input id="ehr-hospital" class="form-control" type="text">
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>نوع الفحص (Modality)</label>
+              <input id="ehr-modality" class="form-control" type="text">
+            </div>
+            <div class="form-group">
+              <label>الطبيب المشرف (Physician)</label>
+              <input id="ehr-physician" class="form-control" type="text">
+            </div>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;">
+
+          <div class="form-group">
+            <label>المفتاح السري التشفيري (HMAC &amp; Chaos Secret Key)</label>
+            <input id="cfg-secret-key" class="form-control mono" type="text" value="HU_CPE_DrSamer_GP2_SecretKey_2026">
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>بتات HMAC لكل كتلة 4×4</label>
+              <select id="cfg-auth-bits" class="form-control">
+                <option value="4">4 بت (سريع — 1/16)</option>
+                <option value="6" selected>6 بت (موصى به — 1/64)</option>
+                <option value="8">8 بت (أقصى دقة — 1/256)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>عتبة توسعة PEE (T)</label>
+              <select id="cfg-pee-t" class="form-control">
+                <option value="5">T = 5 (أعلى نقاء بصري — للـ CT)</option>
+                <option value="7" selected>T = 7 (متوازن وموصى به)</option>
+                <option value="15">T = 15 (أقصى سعة للحواف)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>معامل Arnold (p)</label>
+              <input id="cfg-arnold-p" class="form-control mono" type="number" min="1" max="15" value="3">
+            </div>
+            <div class="form-group">
+              <label>معامل Arnold (q)</label>
+              <input id="cfg-arnold-q" class="form-control mono" type="number" min="1" max="15" value="5">
+            </div>
+          </div>
+
+          <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-muted); margin:8px 0 14px; cursor:pointer;">
+            <input type="checkbox" id="cfg-chained">
+            تفعيل ربط الكتل التسلسلي (Block Chaining S<sub>i-1</sub>)
+          </label>
+
+          <button class="btn btn-primary btn-block" onclick="runEmbedding()">
+            تشفير وتضمين الطبقات الثلاث الآن (Embed All 3 Layers)
+          </button>
+        </div>
+
+        <div>
+          <div id="emb-result-placeholder" class="empty-state">
+            اضغط على زر <strong>"تشفير وتضمين الطبقات الثلاث الآن"</strong> لمشاهدة النتيجة الفورية، شريط المقارنة، والمقاييس المعيارية (PSNR, SSIM, HMAC).
+          </div>
+
+          <div id="emb-results" style="display:none;">
+            <div class="grid-4" style="margin-bottom:14px;">
+              <div class="kpi-card"><div class="kpi-val green" id="res-full-psnr">—</div><div class="kpi-lbl">PSNR الكلي (الهدف &gt;42 dB)</div></div>
+              <div class="kpi-card"><div class="kpi-val" id="res-full-ssim">—</div><div class="kpi-lbl">التشابه الهيكلي SSIM</div></div>
+              <div class="kpi-card"><div class="kpi-val purple" id="res-roi-psnr">—</div><div class="kpi-lbl">PSNR منطقة ROI (الطبقة 2)</div></div>
+              <div class="kpi-card"><div class="kpi-val amber" id="res-time">—</div><div class="kpi-lbl">زمن التنفيذ الإجمالي</div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">مقارنة بصرية منزلقة (اسحب المؤشر للمقارنة قبل وبعد التضمين)</div>
+                <div class="btn-row">
+                  <button class="btn btn-outline btn-sm" id="btn-toggle-diff" onclick="toggleDiffView()">عرض خريطة الفروقات ×18</button>
+                  <a id="btn-dl-watermarked" class="btn btn-emerald btn-sm" href="#" download>تنزيل الصورة الموسومة PNG</a>
+                </div>
+              </div>
+
+              <div class="viewer-box" id="split-container">
+                <div class="split-wrap" id="split-wrap">
+                  <img id="split-after" alt="Watermarked">
+                  <div class="split-overlay" id="split-overlay">
+                    <img id="split-before" alt="Original">
+                  </div>
+                  <div class="split-handle" id="split-handle">⇄</div>
+                  <span class="split-tag left">الأصلية (Original)</span>
+                  <span class="split-tag right">الموسومة (Watermarked)</span>
+                </div>
+              </div>
+
+              <div class="viewer-box" id="diff-container" style="display:none;">
+                <img id="emb-diff-img" alt="Amplified Difference Map">
+                <div class="viewer-label"><span>خريطة الفروقات المضخّمة 18 ضعفاً — لاحظ توزع بتات PEE في ROI والطبقة 3 في RONI</span></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">تفاصيل الطبقات الثلاث المضمّنة</div>
+                <div class="btn-row">
+                  <button class="btn btn-amber btn-sm" onclick="switchTab('tab-attack')">تجربة الهجمات والتزوير</button>
+                  <button class="btn btn-purple btn-sm" onclick="switchTab('tab-verify'); runVerification();">فحص مباشر بدون هجوم (PSNR=∞)</button>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:9px; padding:12px;">
+                  <span class="badge badge-cyan">Layer 1: Zero-Watermark</span>
+                  <div style="font-size:12px; margin-top:8px; color:var(--text-muted);">
+                    <div>التقنية: <strong>Haar DWT + 8×8 DCT</strong></div>
+                    <div>السجل: <span id="l1-rec-id" class="mono-cell" style="color:#fff;"></span></div>
+                    <div>المفتاح: <span id="l1-mk" class="mono-cell" style="color:var(--cyan);"></span></div>
+                  </div>
+                </div>
+                <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:9px; padding:12px;">
+                  <span class="badge badge-green">Layer 2: ROI Integrity</span>
+                  <div style="font-size:12px; margin-top:8px; color:var(--text-muted);">
+                    <div>التقنية: <strong>Rhombus PEE + Block-HMAC</strong></div>
+                    <div>الكتل المحمية: <strong id="l2-blocks" style="color:#fff;"></strong></div>
+                    <div>بتات المصادقة: <strong id="l2-bits" style="color:#34d399;"></strong> | OVF: <strong id="l2-ovf"></strong></div>
+                  </div>
+                </div>
+                <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:9px; padding:12px;">
+                  <span class="badge badge-purple">Layer 3: RONI Recovery</span>
+                  <div style="font-size:12px; margin-top:8px; color:var(--text-muted);">
+                    <div>التقنية: <strong>Arnold + 1D Logistic XOR</strong></div>
+                    <div>عمق LSB: <strong id="l3-lsb" style="color:#fff;"></strong> | RONI PSNR: <strong id="l3-psnr"></strong></div>
+                    <div>HMAC: <span id="l3-hmac" class="mono-cell" style="color:var(--purple);"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ TAB 4: ATTACK & BRUSH LAB ════════════════════ -->
+  <section id="tab-attack" class="tab-panel">
+    <div id="att-empty" class="empty-state">
+      يرجى تضمين العلامة المائية أولاً في التبويب (3) قبل فتح مختبر الهجمات وفرشاة التزوير.
+    </div>
+
+    <div id="att-workspace" style="display:none;">
+      <div class="grid-sidebar">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">هجمات التزوير والنقل</div>
+            <button class="btn btn-outline btn-sm" onclick="resetAttack()">استعادة السليمة</button>
+          </div>
+
+          <div style="font-size:12px; font-weight:800; color:#f87171; margin-bottom:8px;">هجمات تزوير طبي خبيث (تستهدف الطبقة 2 و 3):</div>
+          <div class="btn-row" style="margin-bottom:14px;">
+            <button class="btn btn-danger btn-sm btn-block" onclick="triggerPresetAttack('lesion_erase', {})">محو ورم / نسيج داخل ROI</button>
+            <button class="btn btn-danger btn-sm btn-block" onclick="triggerPresetAttack('lesion_add', {})">حقن عقدة / ورم مصطنع في ROI</button>
+            <button class="btn btn-danger btn-sm btn-block" onclick="triggerPresetAttack('copy_move', {})">هجوم النسخ واللصق Copy-Move</button>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+
+          <div style="font-size:12px; font-weight:800; color:var(--amber); margin-bottom:8px;">هجمات قنوات النقل غير الخبيثة (تختبر صمود الطبقة 1):</div>
+
+          <div class="form-group">
+            <div class="slider-row"><span>ضغط JPEG (Quality Factor)</span><span class="slider-val" id="val-jpeg">70</span></div>
+            <input type="range" id="sl-jpeg" min="10" max="95" value="70" step="5">
+            <button class="btn btn-outline btn-sm btn-block" style="margin-top:5px;" onclick="triggerPresetAttack('jpeg', {quality: +el('sl-jpeg').value})">تطبيق ضغط JPEG</button>
+          </div>
+
+          <div class="form-group">
+            <div class="slider-row"><span>تشويش غاوسي Gaussian (σ²)</span><span class="slider-val" id="val-gnoise">0.003</span></div>
+            <input type="range" id="sl-gnoise" min="0.001" max="0.02" value="0.003" step="0.001">
+            <button class="btn btn-outline btn-sm btn-block" style="margin-top:5px;" onclick="triggerPresetAttack('gaussian_noise', {variance: +el('sl-gnoise').value})">تطبيق تشويش غاوسي</button>
+          </div>
+
+          <div class="form-group">
+            <div class="slider-row"><span>ملح وفلفل Salt &amp; Pepper</span><span class="slider-val" id="val-sp">0.02</span></div>
+            <input type="range" id="sl-sp" min="0.005" max="0.10" value="0.02" step="0.005">
+            <button class="btn btn-outline btn-sm btn-block" style="margin-top:5px;" onclick="triggerPresetAttack('salt_pepper', {density: +el('sl-sp').value})">تطبيق Salt &amp; Pepper</button>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:10px;">
+            <button class="btn btn-outline btn-sm" onclick="triggerPresetAttack('median_filter', {ksize: 3})">فلتر Median 3×3</button>
+            <button class="btn btn-outline btn-sm" onclick="triggerPresetAttack('gaussian_blur', {ksize: 3})">تنعيم Blur 3×3</button>
+          </div>
+
+          <div class="form-group">
+            <div class="slider-row"><span>اقتطاع الحافة Cropping (%)</span><span class="slider-val" id="val-crop">15%</span></div>
+            <input type="range" id="sl-crop" min="5" max="40" value="15" step="5">
+            <button class="btn btn-outline btn-sm btn-block" style="margin-top:5px;" onclick="triggerPresetAttack('crop', {percent: +el('sl-crop').value})">تطبيق اقتطاع Cropping</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">فرشاة التزوير الجنائي الحرة (ارسم مباشرة فوق صورة المريض)</div>
+            <span class="badge badge-red" id="att-status-badge">صورة موسومة سليمة</span>
+          </div>
+
+          <div class="brush-toolbar">
+            <button class="mode-chip active" data-mode="erase" onclick="setBrushMode('erase')">محو نسيج (داكن)</button>
+            <button class="mode-chip" data-mode="add" onclick="setBrushMode('add')">إضافة بقعة / ورم (ساطع)</button>
+            <button class="mode-chip" data-mode="smudge" onclick="setBrushMode('smudge')">طمس وتشويه (Smudge)</button>
+            <div style="display:flex; align-items:center; gap:6px; margin-right:auto;">
+              <span style="font-size:11.5px; color:var(--text-muted);">حجم الفرشاة: <strong id="val-brush" style="color:var(--cyan);">16px</strong></span>
+              <input type="range" id="sl-brush" min="6" max="45" value="16" style="width:100px;">
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="undoStroke()">تراجع</button>
+            <button class="btn btn-outline btn-sm" onclick="clearBrush()">مسح الرسم</button>
+          </div>
+
+          <div class="viewer-box">
+            <div class="canvas-stage">
+              <canvas id="attack-canvas"></canvas>
+            </div>
+            <div class="viewer-label">
+              <span id="att-desc-label">ارسم بالماوس فوق الرئة أو العضو لمحاكاة تزوير طبي، ثم اضغط الزر الأخضر للفحص والاسترجاع!</span>
+              <span id="att-psnr-label" class="mono-cell"></span>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:14px; justify-content:space-between;">
+            <button class="btn btn-danger" id="btn-apply-brush" onclick="applyBrushAndVerify(false)">تطبيق التزوير على الصورة</button>
+            <button class="btn btn-emerald" onclick="applyBrushAndVerify(true)">فحص التلاعب والاسترجاع الذاتي فوراً</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ TAB 5: FORENSIC VERIFICATION & SELF-RECOVERY ════════════════════ -->
+  <section id="tab-verify" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">مركز الفحص الجنائي والتحقق ثلاثي الطبقات (Forensic Verification &amp; Self-Recovery)</div>
+        <span class="badge badge-purple">Blind Extraction + Exact Reversibility</span>
+      </div>
+
+      <div class="grid-3">
+        <!-- Option A -->
+        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:13px;">
+          <div style="font-weight:800; font-size:13px; color:var(--cyan); margin-bottom:6px;">أ) فحص صورة الجلسة الحالية</div>
+          <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">فحص الصورة الموسومة أو التي تعرضت للهجوم/الفرشاة في التبويب السابق.</p>
+          <button class="btn btn-emerald btn-block" onclick="runVerification()">تشغيل الفحص والاسترجاع الذاتي</button>
+        </div>
+
+        <!-- Option B -->
+        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:13px;">
+          <div style="font-weight:800; font-size:13px; color:#fbbf24; margin-bottom:6px;">ب) اختبار تزوير المفتاح السري أو السجل الطبي</div>
+          <div class="form-group" style="margin-bottom:6px;">
+            <input id="ver-secret-key" class="form-control mono" placeholder="المفتاح السري للتحقق..." value="HU_CPE_DrSamer_GP2_SecretKey_2026">
+          </div>
+          <div class="form-grid" style="gap:6px; margin-bottom:8px;">
+            <input id="ver-override-name" class="form-control" placeholder="تجربة تغيير اسم المريض (اختياري)">
+            <input id="ver-override-date" class="form-control mono" placeholder="تغيير التاريخ (اختياري)">
+          </div>
+          <button class="btn btn-amber btn-sm btn-block" onclick="runVerificationWithOverrides()">فحص بالمفتاح / البيانات المعدلة</button>
+        </div>
+
+        <!-- Option C -->
+        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:13px;">
+          <div style="font-weight:800; font-size:13px; color:var(--purple); margin-bottom:6px;">ج) رفع صورة خارجية مستقلة للفحص (Upload PNG)</div>
+          <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px;">ارفع أي صورة موسومة أو معدّلة ببرنامج خارجي (مثل Paint) للتحقق منها بشكل أعمى تماماً.</p>
+          <input type="file" id="verify-file-input" accept="image/*" class="form-control" style="margin-bottom:8px; padding:5px;">
+          <button class="btn btn-purple btn-sm btn-block" onclick="runExternalUploadVerify()">رفع وفحص الصورة الخارجية</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ver-results" style="display:none;">
+      <div id="ver-banner" class="verdict-banner verdict-genuine">
+        <span id="ver-banner-text">—</span>
+        <span id="ver-elapsed" class="badge badge-cyan">0 ms</span>
+      </div>
+
+      <!-- 3-Image Forensic Comparison Strip -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">العرض الجنائي ثلاثي الشاشات (المشتبه بها / خريطة التزوير الحمراء / المسترجعة ذاتياً)</div>
+          <div class="btn-row">
+            <a id="btn-dl-heatmap" class="btn btn-outline btn-sm" href="#" download>حفظ خريطة التزوير</a>
+            <a id="btn-dl-recovered" class="btn btn-emerald btn-sm" href="#" download>حفظ الصورة المسترجعة</a>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="viewer-box">
+            <img id="ver-img-suspect" alt="Suspect">
+            <div class="viewer-label"><span>1. الصورة المفحوصة (Suspect Scan)</span></div>
+          </div>
+          <div class="viewer-box">
+            <img id="ver-img-heatmap" alt="Tamper Heatmap">
+            <div class="viewer-label"><span>2. خريطة كشف التلاعب (Tamper Localization)</span></div>
+          </div>
+          <div class="viewer-box">
+            <img id="ver-img-recovered" alt="Recovered">
+            <div class="viewer-label"><span>3. الصورة المسترجعة (Reversed / Self-Recovered)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Layer Detailed Diagnostics -->
+      <div class="grid-3">
+        <!-- Layer 1 Diagnostic -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">[1] الطبقة الأولى (Zero-Watermark)</div>
+            <span id="ver-l1-badge" class="badge badge-cyan">—</span>
+          </div>
+          <div class="grid-2" style="gap:8px; margin-bottom:10px;">
+            <div class="kpi-card"><div class="kpi-val" id="ver-l1-nc">—</div><div class="kpi-lbl">الترابط المعياري NC</div></div>
+            <div class="kpi-card"><div class="kpi-val amber" id="ver-l1-ber">—</div><div class="kpi-lbl">معدل خطأ البتات BER</div></div>
+          </div>
+          <div id="ver-l1-details" style="font-size:12px; color:var(--text-muted); line-height:1.7;"></div>
+        </div>
+
+        <!-- Layer 2 Diagnostic -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">[2] الطبقة الثانية (PEE + Block-HMAC)</div>
+            <span id="ver-l2-badge" class="badge badge-green">—</span>
+          </div>
+          <div class="grid-2" style="gap:8px; margin-bottom:10px;">
+            <div class="kpi-card"><div class="kpi-val red" id="ver-l2-blocks">—</div><div class="kpi-lbl">الكتل المزورة (4×4)</div></div>
+            <div class="kpi-card"><div class="kpi-val green" id="ver-l2-rev-psnr">—</div><div class="kpi-lbl">PSNR عكس الـ PEE</div></div>
+          </div>
+          <div id="ver-l2-details" style="font-size:12px; color:var(--text-muted); line-height:1.7;"></div>
+        </div>
+
+        <!-- Layer 3 Diagnostic -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">[3] الطبقة الثالثة (Arnold + EHR HMAC)</div>
+            <span id="ver-l3-badge" class="badge badge-purple">—</span>
+          </div>
+          <div class="grid-2" style="gap:8px; margin-bottom:10px;">
+            <div class="kpi-card"><div class="kpi-val purple" id="ver-l3-rec-psnr">—</div><div class="kpi-lbl">PSNR الترميم الذاتي</div></div>
+            <div class="kpi-card"><div class="kpi-val green" id="ver-l3-rec-ssim">—</div><div class="kpi-lbl">SSIM بعد الترميم</div></div>
+          </div>
+          <div id="ver-l3-ehr-box" style="font-size:12px; color:var(--text-muted); line-height:1.7;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ TAB 6: BENCHMARK, REGISTRY & PDF REPORT ════════════════════ -->
+  <section id="tab-bench" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">مختبر الاختبار التلقائي الشامل (13 سيناريو هجوم)</div>
+          <button class="btn btn-primary btn-sm" onclick="runBenchmarkSuite()">تشغيل الاختبار الشامل الآن</button>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+          يختبر تلقائياً الصورة الموسومة الحالية ضد: الحالة السليمة (إثبات PSNR=∞)، محو الأورام، إضافة عقدة، Copy-Move، ضغط JPEG (90/70/50/30)، تشويش غاوسي، Salt &amp; Pepper، فلتر Median، واقتطاع 15%.
+        </p>
+        <div id="bench-summary" style="display:none; margin-bottom:10px;" class="grid-2">
+          <div class="kpi-card"><div class="kpi-val green" id="bench-pass">—</div><div class="kpi-lbl">نجاح الطبقة 1 (صمود الهوية)</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="bench-total">—</div><div class="kpi-lbl">إجمالي الاختبارات القياسية</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">مركز تصدير التقرير السريري الرسمي (Clinical Audit PDF)</div>
+          <span class="badge badge-green">الجامعة الهاشمية — هندسة الحاسوب</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">
+          يولّد ملف PDF رسمي جاهز للطباعة والتسليم للدكتور سامر ولجنة المناقشة، يتضمن الصور الأربع (الأصلية، الموسومة، خريطة التزوير، المسترجعة)، السجل الطبي الموثق بـ HMAC، ونتائج الاختبار الشامل.
+        </p>
+        <button class="btn btn-emerald btn-block" onclick="downloadAuditPDF()">توليد وتنزيل تقرير التدقيق الطبي PDF</button>
+      </div>
+    </div>
+
+    <div class="card" id="bench-table-card" style="display:none;">
+      <div class="card-header">
+        <div class="card-title">جدول ورسوم نتائج اختبار الهجمات القياسية</div>
+        <span class="badge badge-cyan">Live Benchmark Results</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>سيناريو الهجوم</th>
+              <th>PSNR بعد الهجوم</th>
+              <th>صمود الطبقة 1 (NC)</th>
+              <th>مؤشر NC البصري</th>
+              <th>BER</th>
+              <th>دقة التوطين F1</th>
+              <th>PSNR الاسترجاع</th>
+              <th>النتيجة الإكلينيكية</th>
+            </tr>
+          </thead>
+          <tbody id="bench-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">قاعدة بيانات الطبقة الأولى الآمنة (SQLite Zero-Watermark Master Key Registry)</div>
+        <button class="btn btn-outline btn-sm" onclick="loadRegistry()">تحديث السجل</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>معرّف السجل (Record ID)</th>
+              <th>اسم المريض</th>
+              <th>الرقم الطبي</th>
+              <th>المستشفى</th>
+              <th>التاريخ</th>
+              <th>رمز HMAC-SHA256</th>
+              <th>وقت التسجيل</th>
+            </tr>
+          </thead>
+          <tbody id="registry-tbody">
+            <tr><td colspan="7" style="text-align:center; color:var(--text-muted);">لا توجد سجلات بعد — قم بتضمين علامة مائية لتسجيل أول مفتاح صفري.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Loading Overlay & Toast -->
+<div id="loader" class="loader-overlay">
+  <div class="spinner"></div>
+  <div id="loader-text" style="font-size:14px; font-weight:700; color:#e2e8f0;">جاري المعالجة الرياضية والتشفيرية...</div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
